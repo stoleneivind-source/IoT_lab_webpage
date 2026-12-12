@@ -27,32 +27,43 @@
 
     <section id="introduction">
         <h2>Introduction</h2>
-        <p>The system developed is a Internet of Things (IoT) system with an embedded PI(D) controller for an industrial Air Heater process. The air heater process require stabile and accurat regulation from the controller, and has an online Graphical User Interface (GUI) so an system administrator, operator og technicial can monitor the system remotely using internet. </p>
+        <p>The system developed is a Internet of Things (IoT) system with an embedded PI(D) controller for an industrial Air Heater process. The air heater process require stabile and accurat regulation from the controller, and has an online Graphical User Interface (GUI) so the system administrator, operator og technician can monitor the system remotely with internet connectivity. </p>
     </section>
 
     <section id="system">
         <h2>System Description</h2>
-        <p>System scetch, Role based access control</p>
+        <p>The System Architecture is shown in Figure 1. The brain of the system is the microcontroller, witch the PI(D) control loop runs on. A temperature sensor is used to feed back the temperature state to the PI(D) controller to make a closed loop controller. A low-pass filter is implemented to filter out high frequency noise from the sensor measurements. The micro controller is connected to wi-fi and logs the temperature measurements in the could. </p>
+        <figure>
+            <img src="image/system sketch.png
+                alt=System Architecture>
+
+                <figcaption>
+                Figure 1: System Architecture
+                </figcaption>
+        </figure>
     </section>
 
     <section id="implementation">
         <h2>Implementation</h2>
-        <p>Describe the hardware and software implementation.</p>
+        <p>The incremental discrete PI(D) controller was implemented from scratch using the Arduino IDE and Arduino framework. The controller was tuned on an open loop using Ziegler Nichols tuning method with the derivative term set to zero. The derivative term is not needed for this application to make a sufficiently good control system, thus the correct term for this controller is PI control. The TMP36 temperature sensor was used to close the control loop, and a first order digital low-pass filter was implemented to smooth out the sensor measurements by attenuate high-frequency noise and let the underlying temperature readings back to the PI controller. The Arduino UNO R4 is connected to wi-fi and uses ThingSpeak Cloud to record the temperature measurements. The analogue sensor measurements are converted into an actual temperature value and sent through HTTP to the ThingSpeak API. This is a proof of concept for how a modern industry 4.0 application can be implemented to a real-life industrial process. Modern digital system are very powerfull but as more and more systems are connected together through internet cyber security is becomming more and more important. Before going forward to implement this consept several security measures should be evaluated. The first thing is to implement secure connection between the microcontroller and the cloud, HTTPS with TLS are one of the most common protocols for secure network communication. Role-based access control is a fundamental security measure to prevent unauthorized use, it should as a minimum be separated into read and/or write rights. It also crusial that if someone access the cloud they cannot reach the control system. The two subsystems should be separated so any unauthorized access to the cloud API will not compromise the air heater plant and control system. These are the bare minimum security measure that has to be implemented to a real-life system. Additional measure should also be evaluatedsuch as enhanced autentication and access controll, network segmentation, software updates, and logging and survaliance to detect and counterackt security invidents.   </p>
     </section>
 
     <section id="results">
         <h2>Results</h2>
-        <p>Present experimental results, figures and measurements.</p>
+        <p> Figure 2 presents an overview of some of the temperature measurements. ThingSpeak support different ways to store and present the data. You can store complete data set in .csv or JSON format and have a graphical representation as shown in Figure 2. The control system manage to keep a steady state and eliminate any steady-state error as well as counteract system disturbances. The temperature measurements are logged and presentet in the ThingSpeak Cloud and makes it possible to monitor the system from anywhere with access to internet.</p>
+                <figure>
+            <img src="image/Temperature_measurements.png
+                alt=Temperature Logging>
+
+                <figcaption>
+                Figure 2: Temperature Logging to ThingSpeak Cloud
+                </figcaption>
+        </figure>
     </section>
 
     <section id="conclusion">
         <h2>Conclusion</h2>
-        <p>Summarise the results and conclusions.</p>
-    </section>
-
-    <section id="references">
-        <h2>References and AI Usage</h2>
-        <p>List references and document the use of AI.</p>
+        <p> A cocept for a industry 4.0 application has been develop to use advanced control techniques of an industrial process and utilized cloud logging for remote monitoring of the system. The PI controller was tuned using a well known Ziegler Nichols tuning method and made a closed loop control system with low-pass filter. The temperature sensor measurements from the air heater plant are logged though HTTP to the ThingSpeak API. Modern industry application are very powerfull and give possibilities for connectivity accross several applications. However, cyber security are as important as the technology is usefull. </p>
     </section>
 
 </main>
