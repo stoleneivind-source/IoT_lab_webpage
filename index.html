@@ -34,7 +34,7 @@
         <h2>System Description</h2>
         <p>The System Architecture is shown in Figure 1. The brain of the system is the microcontroller, witch the PI(D) control loop runs on. A temperature sensor is used to feed back the temperature state to the PI(D) controller to make a closed loop controller. A low-pass filter is implemented to filter out high frequency noise from the sensor measurements. The micro controller is connected to wi-fi and logs the temperature measurements in the could. </p>
         <figure>
-            <img src="image/system sketch.png
+            <img src="images/system sketch.png"
                 alt=System Architecture>
 
                 <figcaption>
@@ -52,7 +52,7 @@
         <h2>Results</h2>
         <p> Figure 2 presents an overview of some of the temperature measurements. ThingSpeak support different ways to store and present the data. You can store complete data set in .csv or JSON format and have a graphical representation as shown in Figure 2. The control system manage to keep a steady state and eliminate any steady-state error as well as counteract system disturbances. The temperature measurements are logged and presentet in the ThingSpeak Cloud and makes it possible to monitor the system from anywhere with access to internet.</p>
                 <figure>
-            <img src="image/Temperature_measurements.png
+            <img src="images/Temperature_measurements.png"
                 alt=Temperature Logging>
 
                 <figcaption>
@@ -64,6 +64,11 @@
     <section id="conclusion">
         <h2>Conclusion</h2>
         <p> A cocept for a industry 4.0 application has been develop to use advanced control techniques of an industrial process and utilized cloud logging for remote monitoring of the system. The PI controller was tuned using a well known Ziegler Nichols tuning method and made a closed loop control system with low-pass filter. The temperature sensor measurements from the air heater plant are logged though HTTP to the ThingSpeak API. Modern industry application are very powerfull and give possibilities for connectivity accross several applications. However, cyber security are as important as the technology is usefull. </p>
+    </section>
+
+    <section id="Us of AI">
+        <h2>Us of AI</h2>
+        <p> AI has been used for thr </p>
     </section>
 
 </main>
